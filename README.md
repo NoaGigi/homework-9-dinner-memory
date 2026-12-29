@@ -1,8 +1,13 @@
-# Submission checklist
+# What's for dinner? · Homework 9
 
-1. Open dinner.ipynb in Google Colab. Set both named secrets and grant notebook access. Keep output saving enabled. Run A–E, Clear once, then T1–T5. Save.
-2. Runtime → Restart session. Run A–E only, then T6–T8. Check printed rows against each expectation. Keep failed outcomes. Compare what was saved, retrieved and used before changing code.
-3. In Supabase Table Editor select schema dinner_homework and table store. Capture namespace, key and value after T8. Inspect for private information. Save as store-after-T8.png and insert the image in the final notebook Markdown cell.
-4. Save, download the executed .ipynb and reopen to verify graph, screenshot and eight answers with Store evidence. Check outputs including errors for secrets.
-5. After observing the run, write 4–6 sentences about the first failure (saving, reading or using), any unwanted memories and how and why the design differs from class. If none occurred, say so honestly.
-6. After review, create a new public GitHub repository with only the reviewed submission files, executed notebook, screenshot and reflection. Check for secrets before the first commit. Share the Colab notebook as anyone with the link can view. Verify both links signed out. Submit both links and the reflection.
+[Open the executed notebook in Colab](https://colab.research.google.com/github/NoaGigi/homework-9-dinner-memory/blob/main/dinner.ipynb) · [Memory design](memory-design.md) · [Development prompts](prompt.md)
+
+The notebook includes the graph and all eight test outputs. I restarted the Colab runtime after T5 and ran setup A–E again without clearing the Store. T6–T8 used new conversations.
+
+## Reflection
+
+T6 was the first test to fail because the agent removed the allergy but also saved a preference for nuts that nobody had stated. I traced this to the write decision and clarified that lifting a restriction alone gives no evidence of a preference. On the next run, T4 saved a guest’s vegan diet as a household rule, which left no matching recipes in T5 or T6. I clarified the guest rule and added a check that moves recognized visitor restrictions into the current request before the tools save anything. In class, the agent stored facts and a summary of the last conversation, while my agent stores facts and dated dinners so it can exclude meals eaten in the last seven days without counting suggestions. I write both kinds of memory before filtering because a newly reported meal or a changed allergy can affect the answer immediately.
+
+## Supabase Store after T8
+
+![Three dinners and one household fact](store-after-T8.png)

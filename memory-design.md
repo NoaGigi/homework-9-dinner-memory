@@ -21,3 +21,7 @@ Both writes happen on the hot path. The model proposes actions from the current 
 - Loving one dinner does not establish a lasting preference. Wait for an explicit general statement.
 
 Random fact keys would accumulate duplicates and could leave an old allergy active after deletion. A single last-dinner key would lose earlier meals still inside the seven-day window.
+
+## Guest restrictions after the second run
+
+T4 saved a visiting relative’s vegan diet as a household rule. This left no eligible recipe in T5 and T6. The prompt now distinguishes visitors from household members even when a guest’s diet is permanent for that person. Before the tools run, the chatbot checks proposed saves against common visit phrases in the current message. For a recognized guest it drops the save and moves any restriction into temporary_exclusions for this request only. A guest’s like is discarded. This safeguard depends on the wording and the person label, so the model still needs to interpret unfamiliar phrasing. The namespaces, keys and write timing stayed the same.

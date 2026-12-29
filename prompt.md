@@ -252,3 +252,176 @@ Proceed autonomously through the phases without stopping for routine confirmatio
 Ask me only when a genuinely essential decision cannot be resolved independently.
 
 Prioritize correctness, simplicity, readability, and compliance with the lecturer's original instructions over additional features.
+---
+
+# Follow-up development prompts
+
+Formatting normalized. The old tenant identifier is redacted. The interrupted timeout request below was superseded before implementation.
+
+## Initial publication
+
+Create a public GitHub repository named `homework-9-dinner-memory`.
+
+- Initialize the Git repository.
+- Add all existing files from the `submission` folder to the repository root.
+- Preserve the current implementation and memory design without changes.
+- Verify that no API keys, database credentials, or other secrets are included.
+- Stage all required files.
+- Create an initial commit with a descriptive commit message.
+- Push the commit to the `main` branch on GitHub.
+- Verify that the repository is publicly accessible.
+- Verify that all required files are available on GitHub.
+- Verify that the local working tree is clean and synchronized with `origin/main`.
+
+Provide:
+
+- The public GitHub repository URL.
+- A direct Google Colab link to `dinner.ipynb`.
+- The initial commit hash.
+- Confirmation that the commit and push were successful.
+
+This is the initial version for testing, not the final submission.
+I will run the notebook in Google Colab and provide the actual test results afterward.
+Do not modify the implementation, fabricate outputs, or complete the reflection at this stage.
+Report the results in English.
+
+## Connection
+
+Fix the Supabase connection issue in homework 9.
+
+The notebook still attempts to connect to the old paused Supabase project in `ap-northeast-1`, even after I updated `SUPABASE_DB_URI` in Colab Secrets to the active `ferncastle-homework-8` project in `eu-west-1` and restarted the runtime.
+
+The error is:
+`FATAL: (ENOTFOUND) tenant/user [redacted] not found`
+
+Please:
+
+- Inspect the notebook and identify why it still uses the old connection string.
+- Check for hardcoded values, environment variable overrides, and incorrect secret loading.
+- Fix the connection configuration so it reads the current Colab Secret.
+- Preserve the separate `dinner_homework` schema and all assignment requirements.
+- Do not modify homework 8 or reset database passwords.
+- Never expose or commit credentials.
+- Validate the fix as far as possible and push the corrected notebook to the existing GitHub repository.
+- Clearly distinguish what you verified from what still requires a real Colab run.
+
+Give me minimal, exact instructions for what I need to do in Colab after your fix. Do not ask me to debug the Python code myself.
+
+## Connection diagnostics
+
+The corrected notebook still fails in cell B:
+
+ValueError: Expected the complete ferncastle-homework-8 Session pooler URI (eu-west-1, port 5432). Replace SUPABASE_DB_URI in Colab Secrets and rerun B.
+
+Your previous fix added validation but did not resolve the underlying issue.
+
+Please:
+
+- Identify which specific validation condition fails.
+- Add safe diagnostics that display the actual host, port, and whether a password is present, without exposing credentials.
+- Check whether your validation incorrectly rejects a valid Supabase URI.
+- Fix the underlying issue rather than adding another generic error.
+- Preserve all assignment requirements and homework 8.
+- Push the corrected notebook to GitHub and provide an updated Colab link.
+
+I need a working solution with minimal manual steps. Please do not ask me to debug the code myself.
+
+## Interrupted request
+
+The latest notebook detects the old Supabase region and displays the hidden input field correctly.
+
+I pasted the correct Session pooler URI for ferncastle-homework-8 (eu-west-1) directly into the hidden input field in Colab and pressed Enter.
+
+However, cell B keeps running for several minutes without producing any confirmation or error. I eventually interrupted execution, but no error appeared.
+
+Please investigate and fix this issue thoroughly:
+
+- Check the connection pool initialization and possible connection retries or blocking operations.
+- Add explicit connection and pool timeouts.
+- Add progress messages before and after each initialization step so we can identify exactly where execution hangs.
+- Check PostgresSaver.setup(), PostgresStore.setup(), schema creation, and RLS configuration.
+- Verify that the manually entered URI is actually used by the connection pool.
+- Ensure the correct URI is loaded again after the mandatory runtime restart following test 5.
+- Preserve all assignment requirements and do not modify homework 8.
+- Never expose or commit credentials.
+
+Test everything possible locally, push the corrected notebook to GitHub, and provide the updated Colab link.
+
+I am under significant submission time pressure. Please prioritize a reliable solution with minimal manual steps and no indefinite waiting.
+
+## Homework 9 — Targeted fix only
+
+I successfully executed all eight acceptance tests in Google Colab, including the required runtime restart after T5.
+
+The Supabase and OpenAI connections are now working. Seven of the eight acceptance tests passed according to the review of the notebook outputs.
+
+I am attaching the executed notebook and the final Supabase store screenshot.
+
+### Identified issue
+
+In T6, the agent correctly removed Adam's nut allergy but incorrectly created a new semantic memory:
+
+`adam:like:nuts`
+
+The user stated that Adam is no longer allergic to nuts. This does not imply that Adam likes nuts.
+
+The expected behavior is to remove the allergy without creating any new preference.
+
+### Strict constraints
+
+- Fix ONLY this specific memory interpretation issue.
+- Make the smallest possible change, preferably a targeted instruction in the existing system prompt if sufficient.
+- Do not rewrite or refactor the implementation.
+- Do not change the model, architecture, tools, recipe filtering, database schema, connection configuration, secrets handling, or acceptance test inputs.
+- Do not change behavior that already passed T1–T5, T7, and T8.
+- Do not hardcode Adam, nuts, or the specific T6 test sentence.
+- Do not manually edit or delete database records to make the test appear successful.
+- Preserve the executed notebook and its original outputs as evidence of the first run.
+- Create a recoverable Git checkpoint before making changes.
+- Keep the existing GitHub repository.
+
+### Regression verification
+
+Review the attached real execution outputs against the original assignment requirements.
+
+Verify that the targeted change does not introduce regressions in the seven previously successful tests.
+
+Test the general distinction between removing a restriction and adding a positive preference.
+
+If a broader change appears necessary, stop and explain why before implementing it.
+
+Do not claim that real Colab acceptance tests passed unless they were actually executed.
+
+### Deliverables
+
+1. Explain the exact minimal change.
+2. Report the regression checks actually performed.
+3. Update the relevant documentation to match the change.
+4. Push the corrected implementation to GitHub.
+5. Provide the updated Colab link.
+6. Give me precise, minimal instructions for the final verification run and submission.
+
+I am under significant submission time pressure. Please prioritize preserving the working implementation rather than making unnecessary improvements.
+
+## Guest regression
+
+The second real Colab execution revealed a regression.
+
+T6 now correctly removes Adam's allergy without creating an unjustified preference. However, T4 incorrectly saves `sister:diet:vegan` as permanent memory, causing T5 and T6 to return incorrect recommendations.
+
+Please:
+
+- Preserve the successful T6 correction.
+- Ensure that temporary guests and their dietary restrictions apply only to the current dinner and are never saved as permanent family memory.
+- Review the original assignment and both execution results.
+- Make the smallest necessary correction.
+- Preserve all previously successful behavior, architecture, database configuration, tools, model, and test inputs.
+- Do not hardcode the acceptance test scenarios.
+- Perform repeated regression checks covering all eight acceptance tests, including model interpretation if available, rather than testing only the storage logic.
+- Save a recoverable checkpoint before making changes.
+- Clearly distinguish simulated checks from actual model execution.
+- Do not fabricate successful results or manually modify database records.
+
+Commit and push the corrected version only after completing the available regression checks.
+
+I have already performed two full Colab runs. Please prioritize reliability and avoid unnecessary changes or additional manual verification rounds.
